@@ -37,14 +37,18 @@ At 20 neighbors, LOF flagged 30 products, all of which Isolation Forest also fla
 
 ## Run the project
 
-The saved notebook includes its results. The four Excel workbooks are excluded from the public repository. To rerun the analysis, place authorized copies at these paths.
+### Download the data
 
-| Path | Contents |
-| --- | --- |
-| `data/erp.xlsx` | Product IDs, catalog prices, purchase costs, and stock |
-| `data/liaison.xlsx` | Mapping between product IDs and web identifiers |
-| `data/web.xlsx` | Product listings and sales volumes |
-| `reference/df_final_analyse.xlsx` | Original analysis of the same snapshot for product-level checks |
+The saved notebook already includes the results. To rerun the analysis, download these four workbooks from the original BottleNeck project. Create the `data` and `reference` folders in the root of this project and save each file at the path shown below.
+
+| Download | Local path | Purpose |
+| --- | --- | --- |
+| [erp.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/erp.xlsx) | `data/erp.xlsx` | ERP catalog, prices, purchase costs, and stock |
+| [liaison.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/liaison.xlsx) | `data/liaison.xlsx` | Mapping between ERP and web IDs |
+| [web.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/web.xlsx) | `data/web.xlsx` | Product listings and units sold |
+| [df_final_analyse.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/outputs/df_final_analyse.xlsx) | `reference/df_final_analyse.xlsx` | Original results for comparing sales by product |
+
+**When you run the notebook**, it writes the revised results, checks, and alerts to `outputs/analyse_revisee.xlsx`. The reference workbook at `reference/df_final_analyse.xlsx` stays unchanged.
 
 ### Windows • PowerShell
 

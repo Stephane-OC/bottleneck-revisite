@@ -37,14 +37,18 @@ Avec 20 voisins, LOF signale 30 produits, tous également repérés par Isolatio
 
 ## Exécuter le projet
 
-Le notebook enregistré contient ses résultats. Les quatre classeurs Excel sont exclus du dépôt public. Pour recalculer les indicateurs, placer les copies dont on dispose des droits d’utilisation aux emplacements suivants.
+### Télécharger les données
 
-| Emplacement | Contenu |
-| --- | --- |
-| `data/erp.xlsx` | Identifiants, prix catalogue, coûts d’achat et stocks |
-| `data/liaison.xlsx` | Correspondance entre identifiants ERP et web |
-| `data/web.xlsx` | Fiches produits et volumes de ventes |
-| `reference/df_final_analyse.xlsx` | Analyse initiale du même extrait pour la comparaison par produit |
+Le notebook affiche déjà les résultats. Pour refaire les calculs, télécharger les quatre classeurs du premier projet BottleNeck. À la racine du projet revisité, créer les dossiers `data` et `reference`, puis enregistrer chaque fichier à l’emplacement indiqué.
+
+| Télécharger | Emplacement local | Utilisation |
+| --- | --- | --- |
+| [erp.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/erp.xlsx) | `data/erp.xlsx` | Catalogue ERP, prix, coûts d’achat et stocks |
+| [liaison.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/liaison.xlsx) | `data/liaison.xlsx` | Correspondance entre identifiants ERP et web |
+| [web.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/web.xlsx) | `data/web.xlsx` | Fiches produits et volumes de ventes |
+| [df_final_analyse.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/outputs/df_final_analyse.xlsx) | `reference/df_final_analyse.xlsx` | Résultats du projet initial pour comparer les ventes par produit |
+
+**Après exécution**, le notebook crée `outputs/analyse_revisee.xlsx` avec les contrôles et les alertes. Le classeur de référence `reference/df_final_analyse.xlsx` reste intact.
 
 ### Windows • PowerShell
 
