@@ -1,0 +1,9 @@
+﻿Lot;Tâche;Priorité;Charge estimée (h);Dépendance;Jalon;Statut;Critère de fin;Preuve
+A;Cadrer les usages et les données de référence;P1;2;Aucune;04/12/2026;Réalisé;Le besoin, les exclusions et les indicateurs sont explicites.;Documentation p. 1–2
+B;Identifier les méthodes et évaluer les prérequis;P1;2;A;04–12/12/2026;Réalisé;Comparer deux approches et rattacher chaque décision à une source.;Documentation p. 3 et portfolio p. 4
+C;Vérifier les jointures et recalculer la concentration;P1;3;A, B (veille initiale);04–07/12/2026;Réalisé;16 verdicts conformes, cumul sous 80 % au rang précédent et au moins 80 % au rang retenu.;outputs/tests_variantes.csv et notebook § 4
+D;Contrôler les sources et confronter les détecteurs;P1;3;C, B;12/12/2026;Réalisé;Les identifiants sont comparés à trois voisinages, les alertes sont traçables.;outputs/alertes_pandera.csv et outputs/revue_atypiques.csv
+E;Portfolio • Présenter les projets et les résultats de la veille;P2;3;B, D;12–17/12/2026;Réalisé;Les 11 études sont accessibles. Les essais de voisinage publiés concordent avec le notebook.;https://portfolio.stephane-dev.com/projets • https://portfolio.stephane-dev.com/veille
+F;Vérifier les calculs, documenter les tests et préparer les deux rapports;P1;2;D, E;17 et 21/12/2026;Réalisé;17/12 • Six rejets simulés et deux exécutions comparées. 21/12 • Les deux rapports contiennent les mêmes sorties, avec et sans code.;Documentation p. 10 • docs/index.html • docs/rapport_ventes_bottleneck.html
+G1;Relire le dossier et rejouer les cas métier sur le poste de présentation;P1;1;F;Avant dépôt;En cours;Les cas 4233, 4867 et 4200 sont expliqués et les liens publics vérifiés par le candidat.;Documentation p. 8
+G2;Répéter la soutenance et remettre le dossier;P1;1;G1;Avant soutenance;En cours;Présentation chronométrée, archive déposée et confirmation de dépôt obtenue.;Confirmation de la plateforme à conserver
