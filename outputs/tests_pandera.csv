@@ -1,0 +1,7 @@
+﻿Cas simulé;Champ;Verdict
+Prix nul;price;Rejet attendu obtenu
+Prix infini;price;Rejet attendu obtenu
+Quantité négative;total_sales;Rejet attendu obtenu
+Quantité fractionnaire;total_sales;Rejet attendu obtenu
+Identifiant web absent;sku;Rejet attendu obtenu
+Clé ERP dupliquée;product_id;Rejet attendu obtenu

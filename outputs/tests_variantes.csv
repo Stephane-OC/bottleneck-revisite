@@ -1,0 +1,17 @@
+﻿Cas;Méthode;Verdict;Observation
+Normal;A;Conforme;35 €, 0 sans fiche
+Normal;B;Conforme;35 €, 0 sans fiche
+SKU web dupliqué;A;Conforme;sku en double : ['A']
+SKU web dupliqué;B;Conforme;"Merge keys are not unique in right dataset; not a one-to-one merge"
+Clé ERP dupliquée;A;Conforme;product_id en double : [np.int64(1)]
+Clé ERP dupliquée;B;Conforme;"Merge keys are not unique in left dataset; not a one-to-one merge"
+Liaison ERP dupliquée;A;Conforme;product_id en double : [np.int64(1)]
+Liaison ERP dupliquée;B;Conforme;"Merge keys are not unique in right dataset; not a one-to-one merge"
+Deux ERP vers un SKU;A;Conforme;id_web en double : ['A']
+Deux ERP vers un SKU;B;Conforme;"Merge keys are not unique in left dataset; not a one-to-one merge"
+ID web absent;A;Conforme;30.0 €, 1 sans fiche
+ID web absent;B;Conforme;30.0 €, 1 sans fiche
+Fiche web absente;A;Conforme;30.0 €, 1 sans fiche
+Fiche web absente;B;Conforme;30.0 €, 1 sans fiche
+Liaison absente;A;Conforme;30.0 €, 1 sans fiche
+Liaison absente;B;Conforme;30.0 €, 1 sans fiche
