@@ -8,7 +8,7 @@ Une bouteille à 9,90 € s’est vendue à 36 exemplaires. Son prix passe inape
 
 Ce projet rapproche le catalogue d’un marchand de vins de ses ventes en ligne. L’équipe catalogue peut retrouver les données à corriger à la source. L’équipe commerciale dispose de son côté d’une sélection de produits à examiner en priorité.
 
-[Rapport métier](https://stephane-oc.github.io/bottleneck-revisite/rapport_ventes_bottleneck.html) • [Rapport avec le code Python](https://stephane-oc.github.io/bottleneck-revisite/) • [Notebook](analyse_ventes_bottleneck.ipynb) • [Démarche et tests](documentation_bottleneck.pdf)
+[Rapport métier](https://stephane-oc.github.io/bottleneck-revisite/rapport_ventes_bottleneck.html) • [Rapport avec le code Python](https://stephane-oc.github.io/bottleneck-revisite/) • [Télécharger les résultats Excel](outputs/analyse_revisee.xlsx?raw=true) • [Notebook](analyse_ventes_bottleneck.ipynb) • [Démarche et tests](documentation_bottleneck.pdf)
 
 Pour une lecture hors connexion, télécharger le dépôt puis ouvrir [la version technique](docs/index.html) ou [la version métier](docs/rapport_ventes_bottleneck.html) dans un navigateur.
 
@@ -37,18 +37,24 @@ Avec 20 voisins, LOF signale 30 produits, tous également repérés par Isolatio
 
 ## Exécuter le projet
 
-### Télécharger les données
+### Refaire l’analyse avec trois classeurs
 
-Le notebook affiche déjà les résultats. Pour refaire les calculs, télécharger les quatre classeurs du premier projet BottleNeck. À la racine du projet revisité, créer les dossiers `data` et `reference`, puis enregistrer chaque fichier à l’emplacement indiqué.
+Les rapports et le notebook exécuté se consultent sans les fichiers Excel. Pour refaire les calculs, placer les trois exports du projet BottleNeck initial dans le dossier `data/`, à la racine du projet. Utiliser les copies autorisées du même extrait, dans leur ordre d’origine. Les données sources sont conservées en local.
 
-| Télécharger | Emplacement local | Utilisation |
-| --- | --- | --- |
-| [erp.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/erp.xlsx) | `data/erp.xlsx` | Catalogue ERP, prix, coûts d’achat et stocks |
-| [liaison.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/liaison.xlsx) | `data/liaison.xlsx` | Correspondance entre identifiants ERP et web |
-| [web.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/web.xlsx) | `data/web.xlsx` | Fiches produits et volumes de ventes |
-| [df_final_analyse.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/outputs/df_final_analyse.xlsx) | `reference/df_final_analyse.xlsx` | Résultats du projet initial pour comparer les ventes par produit |
+| Fichier local | Contenu |
+| --- | --- |
+| `data/erp.xlsx` | Catalogue, prix, coûts d’achat et stocks |
+| `data/liaison.xlsx` | Correspondance entre identifiants ERP et web |
+| `data/web.xlsx` | Fiches produits et volumes de ventes |
 
-**Après exécution**, le notebook crée `outputs/analyse_revisee.xlsx` avec les contrôles et les alertes. Le classeur de référence `reference/df_final_analyse.xlsx` reste intact.
+Le notebook rejoue les règles du P6 et vérifie le résultat avec une empreinte SHA-256 calculée sur l’ancien tableau. Le contrôle porte sur les en-têtes et les valeurs dans leur ordre d’origine, après normalisation des nombres à huit décimales. Un nouvel extrait nécessite un nouveau témoin validé séparément.
+
+Le classeur révisé est disponible dans ce dépôt. Pour retrouver les 24 produits à contrôler en premier, filtrer la colonne `revue_prioritaire` sur `VRAI`. Chaque exécution complète génère deux classeurs.
+
+| Fichier généré | Usage |
+| --- | --- |
+| `outputs/df_final_analyse.xlsx` | Reconstitution du P6 initial, 714 lignes et 23 colonnes |
+| `outputs/analyse_revisee.xlsx` | Analyse révisée, 714 lignes et 31 colonnes, avec les alertes et les priorités |
 
 ### Windows • PowerShell
 

@@ -8,7 +8,7 @@ A €9.90 bottle sold 36 units. Its price looked ordinary, yet its sales volume 
 
 This project reconciles a wine retailer’s product catalog with its online sales. It gives the catalog team a list of records to fix and the sales team a separate list of unusual products to investigate.
 
-[Business report](https://stephane-oc.github.io/bottleneck-revisite/rapport_ventes_bottleneck.html) • [Report with Python code](https://stephane-oc.github.io/bottleneck-revisite/) • [Notebook](analyse_ventes_bottleneck.ipynb) • [Methods and tests](documentation_bottleneck.pdf)
+[Business report](https://stephane-oc.github.io/bottleneck-revisite/rapport_ventes_bottleneck.html) • [Report with Python code](https://stephane-oc.github.io/bottleneck-revisite/) • [Download the Excel results](outputs/analyse_revisee.xlsx?raw=true) • [Notebook](analyse_ventes_bottleneck.ipynb) • [Methods and tests](documentation_bottleneck.pdf)
 
 The reports, notebook, and supporting documents are in French. To view either report offline, download the repository and open [the technical report](docs/index.html) or [the business report](docs/rapport_ventes_bottleneck.html) in a browser.
 
@@ -37,18 +37,24 @@ At 20 neighbors, LOF flagged 30 products, all of which Isolation Forest also fla
 
 ## Run the project
 
-### Download the data
+### Reproduce the analysis with three workbooks
 
-The saved notebook already includes the results. To rerun the analysis, download these four workbooks from the original BottleNeck project. Create the `data` and `reference` folders in the root of this project and save each file at the path shown below.
+You can read both reports and the saved notebook without Excel files. To rerun the analysis, place authorized copies of the three original BottleNeck exports in the `data/` folder at the project root. Use the same snapshot in its original row order. The source files are kept locally.
 
-| Download | Local path | Purpose |
-| --- | --- | --- |
-| [erp.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/erp.xlsx) | `data/erp.xlsx` | ERP catalog, prices, purchase costs, and stock |
-| [liaison.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/liaison.xlsx) | `data/liaison.xlsx` | Mapping between ERP and web IDs |
-| [web.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/data/web.xlsx) | `data/web.xlsx` | Product listings and units sold |
-| [df_final_analyse.xlsx](https://raw.githubusercontent.com/Stephane-OC/bottleneck/main/outputs/df_final_analyse.xlsx) | `reference/df_final_analyse.xlsx` | Original results for comparing sales by product |
+| Local file | Contents |
+| --- | --- |
+| `data/erp.xlsx` | Catalog, prices, purchase costs, and stock |
+| `data/liaison.xlsx` | Mapping between ERP and web IDs |
+| `data/web.xlsx` | Product listings and units sold |
 
-**When you run the notebook**, it writes the revised results, checks, and alerts to `outputs/analyse_revisee.xlsx`. The reference workbook at `reference/df_final_analyse.xlsx` stays unchanged.
+The notebook reproduces the original P6 calculations and checks the result against a SHA-256 digest computed from the original table. The check covers column headers and values in their original order, with numbers normalized to eight decimal places. A new snapshot requires an independently validated baseline.
+
+The revised workbook is included in this repository. To find the 24 products to review first, filter `revue_prioritaire` to `TRUE`. Each full run generates two workbooks.
+
+| Generated file | Purpose |
+| --- | --- |
+| `outputs/df_final_analyse.xlsx` | Reconstructed P6 baseline with 714 rows and 23 columns |
+| `outputs/analyse_revisee.xlsx` | Revised analysis with 714 rows and 31 columns, including flags and review priorities |
 
 ### Windows • PowerShell
 

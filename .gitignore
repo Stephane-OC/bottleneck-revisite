@@ -29,3 +29,5 @@ Thumbs.db
 *.html
 !docs/index.html
 !docs/rapport_ventes_bottleneck.html
+# Final analysis workbook
+!/outputs/analyse_revisee.xlsx
